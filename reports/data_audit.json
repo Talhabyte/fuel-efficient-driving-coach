@@ -1,0 +1,20 @@
+{
+  "weekly_files": 54,
+  "raw_rows_all_vehicles": 22436808,
+  "raw_rows_petrol": 13129563,
+  "petrol_signal_coverage_pct": {
+    "speed": 99.99,
+    "rpm": 99.96,
+    "load": 83.36,
+    "maf": 79.23,
+    "oat": 41.52,
+    "fuel_rate": 0.01,
+    "stft1": 89.81
+  },
+  "petrol_vehicles_in_data": 264,
+  "petrol_vehicles_with_fuel_rate": 1,
+  "petrol_vehicles_with_oat": 136,
+  "days_with_oat_from_any_car": 375,
+  "seconds_after_resampling": 9885573,
+  "trips_after_resampling": 18936
+}

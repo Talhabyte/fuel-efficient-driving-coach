@@ -1,0 +1,37 @@
+{
+  "trips_raw": 18936,
+  "oat_rows_from_own_sensor_pct": 37.6,
+  "removed": {
+    "shorter than 2 minutes": 1715,
+    "less than 0.5 km driven": 80,
+    "speed/RPM/load missing in >20% of seconds": 3734,
+    "MAF (fuel) missing in >30% of seconds": 2670,
+    "implausible fuel use (<2 or >60 L/100km)": 6,
+    "car has fewer than 5 trips (no baseline)": 55
+  },
+  "engine_size_from_physics": {
+    "cars": 94,
+    "median_abs_error_L": 0.04,
+    "within_0.5L_pct": 95.7,
+    "corr": 0.979
+  },
+  "trips_clean": 10676,
+  "cars_clean": 134,
+  "cars_per_split": {
+    "test": 20,
+    "train": 94,
+    "val": 20
+  },
+  "trips_per_split": {
+    "train": 7725,
+    "val": 1479,
+    "test": 1472
+  },
+  "seconds_per_split": {
+    "train": 4183526,
+    "test": 849640,
+    "val": 745064
+  },
+  "total_km": 57735.0,
+  "total_hours": 1605.0
+}

@@ -1,0 +1,40 @@
+{
+ "rows": [
+  {
+   "setting": "With MAF (as proposed)",
+   "model": "Linear regression",
+   "r2": 1.0,
+   "trip_error_pct": 0.0
+  },
+  {
+   "setting": "With MAF (as proposed)",
+   "model": "MLP 6-64-32-1",
+   "r2": 0.9998,
+   "trip_error_pct": 0.5
+  },
+  {
+   "setting": "Virtual sensor (no MAF)",
+   "model": "Linear regression",
+   "r2": 0.7284,
+   "trip_error_pct": 7.2
+  },
+  {
+   "setting": "Virtual sensor (no MAF)",
+   "model": "MLP 6-64-32-1",
+   "r2": 0.8464,
+   "trip_error_pct": 6.3
+  }
+ ],
+ "meta": [
+  {
+   "label": "06_export_showcase.py",
+   "value": "\"\"\"Step 6 - export the headline results as small JSON files for the online\nresults page. Every number is read from the reports written by steps 1-5.\n\nOutput: reports/showcase/{headline,models,fuel_nn,bands,goals}.json\n\"\"\"\nimport json\nimport sys\nfrom pathlib import Path\n\nimport pandas as pd\n\nsys.path.insert(0, str(Path(__file__).resolve().parent.parent))\nfrom ecocoach import config as C  # noqa: E402\n\nCODE = Path(__file__).read_text()\n\n\ndef dump(name, rows, inputs):\n    out = C.REPORT_DIR / \"showcase\"\n    out.mkdir(exist_ok=True)\n    meta = [{\"label\": Path(__file__).name, \"value\": CODE, \"type\": \"code\", \"lang\": \"python\"},\n            {\"label\": \"Input\", \"value\": \", \".join(inputs)}]\n    (out / f\"{name}.json\").write_text(json.dumps({\"rows\": rows, \"meta\": meta}, indent=1))\n\n\ndef main():\n    rd = C.REPORT_DIR\n    s = json.loads((rd / \"results_summary.json\").read_text())\n    fz = json.loads((rd / \"fuzzy_report.json\").read_text())\n    comp = json.loads((rd / \"model_comparison.json\").read_text())\n    nn = s[\"fuel_nn\"]\n    by = {c[\"model\"]: c for c in comp}\n    band = fz[\"test_efficiency_by_band\"]\n    res = pd.read_parquet(rd / \"test_trip_coaching.parquet\")\n    d = s[\"data\"]\n\n    head = [\n        {\"metric\": \"raw_rows_m\", \"value\": round(d[\"raw_rows\"] / 1e6, 1)},\n        {\"metric\": \"clean_trips\", \"value\": d[\"clean_trips\"]},\n        {\"metric\": \"clean_cars\", \"value\": d[\"clean_cars\"]},\n        {\"metric\": \"km\", \"value\": d[\"km\"]},\n        {\"metric\": \"test_cars\", \"value\": d[\"split_cars\"][\"test\"]},\n        {\"metric\": \"test_trips\", \"value\": s[\"coaching_test_trips\"][\"trips\"]},\n        {\"metric\": \"score_rho\", \"value\": round(fz[\"spearman\"][\"test\"][\"score_vs_efficiency_ratio\"], 2)},\n        {\"metric\": \"excellent_vs_poor_pct\", \"value\": round(100 * (1 - band[\"median\"][\"Excellent\"] / band[\"median\"][\"Poor\"]))},\n        {\"metric\": \"nn_r2\", \"value\": round(nn[\"virtual\"][\"mlp\"][\"R2\"], 3)},\n        {\"metric\": \"lr_r2\", \"value\": round(nn[\"virtual\"][\"linear\"][\"R2\"], 3)},\n        {\"metric\": \"leak_lr_r2\", \"value\": round(nn[\"proposed\"][\"linear\"][\"R2\"], 4)},\n        {\"metric\": \"anfis_rmse\", \"value\": round(by[\"ANFIS (learned)\"][\"RMSE\"], 3)},\n        {\"metric\": \"mamdani_rmse\", \"value\": round(by[\"Mamdani FIS (hand-made)\"][\"RMSE\"], 3)},\n        {\"metric\": \"median_saving_pct\", \"value\": round(s[\"coaching_test_trips\"][\"median_potential_saving_pct\"], 1)},\n        {\"metric\": \"engine_err_l\", \"value\": d[\"engine_size_from_physics\"][\"median_abs_error_L\"]},\n        {\"metric\": \"skfuzzy_diff\", \"value\": round(s[\"skfuzzy_crosscheck\"][\"max_abs_diff\"], 3)},\n    ]\n    dump(\"headline\", head, [\"reports/results_summary.json\", \"reports/fuzzy_report.json\",\n                            \"reports/model_comparison.json\"])\n\n    dump(\"models\", [{\"model\": c[\"model\"], \"rmse\": round(c[\"RMSE\"], 3), \"r2\": round(c[\"R2\"], 3),\n                     \"rules\": c[\"rules\"], \"parameters\": c[\"parameters\"]} for c in comp],\n         [\"reports/model_comparison.json\"])\n\n    rows = []\n    for k, lab in [(\"proposed\", \"With MAF (as proposed)\"), (\"virtual\", \"Virtual sensor (no MAF)\")]:\n        for m, ml in [(\"linear\", \"Linear regression\"), (\"mlp\", \"MLP 6-64-32-1\")]:\n            rows.append({\"setting\": lab, \"model\": ml, \"r2\": round(nn[k][m][\"R2\"], 4),\n                         \"trip_error_pct\": round(nn[k][m][\"trip_litres_median_abs_pct_err\"], 1)})\n    dump(\"fuel_nn\", rows, [\"reports/fuel_nn_metrics.json\"])\n\n    res[\"band\"] = pd.cut(res[\"score\"], [0, 45, 60, 75, 100], labels=[\"Poor\", \"Average\", \"Good\", \"Excellent\"])\n    g = res.groupby(\"band\", observed=False).agg(trips=(\"score\", \"size\"), saving=(\"save_combined\", \"median\"),\n                                                ratio=(\"eff_ratio\", \"median\")).reset_index()\n    dump(\"bands\", [{\"band\": str(r.band), \"trips\": int(r.trips), \"median_saving_pct\": round(float(r.saving), 1),\n                    \"fuel_vs_normal\": round(float(r.ratio), 3)} for r in g.itertuples()],\n         [\"reports/test_trip_coaching.parquet\"])\n\n    dump(\"goals\", [{\"goal\": x[\"goal\"], \"result\": x[\"result\"], \"status\": x[\"status\"]} for x in s[\"goals\"]],\n         [\"reports/results_summary.json\"])\n    print(\"wrote reports/showcase/*.json\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "type": "code",
+   "lang": "python"
+  },
+  {
+   "label": "Input",
+   "value": "reports/fuel_nn_metrics.json"
+  }
+ ]
+}

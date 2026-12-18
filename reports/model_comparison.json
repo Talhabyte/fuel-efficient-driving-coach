@@ -1,0 +1,52 @@
+[
+  {
+    "model": "Mamdani FIS (hand-made)",
+    "MAE": 0.1395617457213849,
+    "RMSE": 0.20494325926914958,
+    "R2": 0.20962774088844782,
+    "spearman": 0.5414202867316835,
+    "rules": 25,
+    "parameters": 46,
+    "interpretability": "25 plain-language rules; every score can be traced to fired rules"
+  },
+  {
+    "model": "ANFIS (learned)",
+    "MAE": 0.12191398201226879,
+    "RMSE": 0.17026353644829262,
+    "R2": 0.45448372643437107,
+    "spearman": 0.5792798826637486,
+    "rules": 81,
+    "parameters": 429,
+    "interpretability": "81 rules with learned MFs; 36 rules carry 95% of firing; consequents are equations"
+  },
+  {
+    "model": "MLP 4-64-32-1",
+    "MAE": 0.12367601863003759,
+    "RMSE": 0.17121666311265576,
+    "R2": 0.44835908656071966,
+    "spearman": 0.5767795178860525,
+    "rules": 0,
+    "parameters": 2433,
+    "interpretability": "black box; no rules"
+  },
+  {
+    "model": "Linear regression",
+    "MAE": 0.12462550795111159,
+    "RMSE": 0.17680589792727097,
+    "R2": 0.41175545580902484,
+    "spearman": 0.5702469063612022,
+    "rules": 0,
+    "parameters": 5,
+    "interpretability": "4 weights; readable but cannot express interactions"
+  },
+  {
+    "model": "No model (always 1.0)",
+    "MAE": 0.1523719683523065,
+    "RMSE": 0.23396237604451994,
+    "R2": -0.030045615961019845,
+    "spearman": null,
+    "rules": 0,
+    "parameters": 1,
+    "interpretability": "reference only"
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "eco_star.csv": {
+    "car": 195,
+    "trip": 2285,
+    "engine_l": 2.0,
+    "score": 88.9,
+    "km": 4.2
+  },
+  "aggressive_city.csv": {
+    "car": 546,
+    "trip": 1317,
+    "engine_l": 1.5,
+    "score": 18.5,
+    "km": 6.6
+  },
+  "stuck_in_traffic.csv": {
+    "car": 216,
+    "trip": 790,
+    "engine_l": 2.4,
+    "score": 38.3,
+    "km": 4.8
+  },
+  "high_rpm.csv": {
+    "car": 597,
+    "trip": 4358,
+    "engine_l": 2.0,
+    "score": 52.0,
+    "km": 17.9
+  },
+  "highway_cruise.csv": {
+    "car": 291,
+    "trip": 1800,
+    "engine_l": 2.5,
+    "score": 85.9,
+    "km": 19.4
+  },
+  "typical_commute.csv": {
+    "car": 530,
+    "trip": 763,
+    "engine_l": 2.5,
+    "score": 47.5,
+    "km": 4.9
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "mamdani_ms_per_1000_trips": 11.11,
+  "skfuzzy_crosscheck": {
+    "trips_compared": 200,
+    "max_abs_diff": 0.035376914605876664,
+    "mean_abs_diff": 0.02047901075838974
+  },
+  "input_percentiles_train": {
+    "avg_accel": {
+      "0.05": 0.268,
+      "0.25": 0.372,
+      "0.5": 0.441,
+      "0.75": 0.512,
+      "0.95": 0.634
+    },
+    "high_rpm_pct": {
+      "0.05": 0.0,
+      "0.25": 0.0,
+      "0.5": 0.0,
+      "0.75": 0.093,
+      "0.95": 1.798
+    },
+    "idle_pct": {
+      "0.05": 0.0,
+      "0.25": 8.519,
+      "0.5": 17.729,
+      "0.75": 26.768,
+      "0.95": 43.137
+    },
+    "speed_var": {
+      "0.05": 5.281,
+      "0.25": 7.592,
+      "0.5": 9.016,
+      "0.75": 10.467,
+      "0.95": 12.936
+    }
+  },
+  "rules": [
+    {
+      "id": 1,
+      "text": "IF acceleration is Gentle AND high-RPM time is Low THEN eco-score is Excellent",
+      "source": "proposal",
+      "fires_on_pct_trips": 46.0,
+      "mean_strength": 0.266
+    },
+    {
+      "id": 2,
+      "text": "IF acceleration is Gentle AND high-RPM time is Medium THEN eco-score is Good",
+      "source": "",
+      "fires_on_pct_trips": 4.6,
+      "mean_strength": 0.018
+    },
+    {
+      "id": 3,
+      "text": "IF acceleration is Gentle AND high-RPM time is High THEN eco-score is Average",
+      "source": "",
+      "fires_on_pct_trips": 0.8,
+      "mean_strength": 0.003
+    },
+    {
+      "id": 4,
+      "text": "IF acceleration is Moderate AND high-RPM time is Low THEN eco-score is Good",
+      "source": "",
+      "fires_on_pct_trips": 80.3,
+      "mean_strength": 0.505
+    },
+    {
+      "id": 5,
+      "text": "IF acceleration is Moderate AND high-RPM time is Medium THEN eco-score is Average",
+      "source": "",
+      "fires_on_pct_trips": 10.7,
+      "mean_strength": 0.041
+    },
+    {
+      "id": 6,
+      "text": "IF acceleration is Moderate AND high-RPM time is High THEN eco-score is Poor",
+      "source": "",
+      "fires_on_pct_trips": 1.6,
+      "mean_strength": 0.006
+    },
+    {
+      "id": 7,
+      "text": "IF acceleration is Harsh AND high-RPM time is Low THEN eco-score is Average",
+      "source": "",
+      "fires_on_pct_trips": 36.8,
+      "mean_strength": 0.171
+    },
+    {
+      "id": 8,
+      "text": "IF acceleration is Harsh AND high-RPM time is Medium THEN eco-score is Poor",
+      "source": "",
+      "fires_on_pct_trips": 6.9,
+      "mean_strength": 0.027
+    },
+    {
+      "id": 9,
+      "text": "IF acceleration is Harsh AND high-RPM time is High THEN eco-score is Poor",
+      "source": "proposal",
+      "fires_on_pct_trips": 1.2,
+      "mean_strength": 0.005
+    },
+    {
+      "id": 10,
+      "text": "IF idle time is High THEN eco-score is Poor",
+      "source": "proposal (adjusted: Average -> Poor)",
+      "fires_on_pct_trips": 50.3,
+      "mean_strength": 0.332
+    },
+    {
+      "id": 11,
+      "text": "IF idle time is Low AND acceleration is Gentle THEN eco-score is Excellent",
+      "source": "",
+      "fires_on_pct_trips": 25.8,
+      "mean_strength": 0.148
+    },
+    {
+      "id": 12,
+      "text": "IF idle time is Low AND acceleration is Moderate THEN eco-score is Good",
+      "source": "",
+      "fires_on_pct_trips": 31.9,
+      "mean_strength": 0.158
+    },
+    {
+      "id": 13,
+      "text": "IF idle time is Low AND acceleration is Harsh THEN eco-score is Average",
+      "source": "",
+      "fires_on_pct_trips": 11.0,
+      "mean_strength": 0.044
+    },
+    {
+      "id": 14,
+      "text": "IF idle time is Medium AND acceleration is Gentle THEN eco-score is Good",
+      "source": "",
+      "fires_on_pct_trips": 27.4,
+      "mean_strength": 0.115
+    },
+    {
+      "id": 15,
+      "text": "IF idle time is Medium AND acceleration is Moderate THEN eco-score is Average",
+      "source": "",
+      "fires_on_pct_trips": 52.9,
+      "mean_strength": 0.253
+    },
+    {
+      "id": 16,
+      "text": "IF idle time is Medium AND acceleration is Harsh THEN eco-score is Poor",
+      "source": "",
+      "fires_on_pct_trips": 23.7,
+      "mean_strength": 0.088
+    },
+    {
+      "id": 17,
+      "text": "IF change in speed is Steady AND acceleration is Gentle THEN eco-score is Excellent",
+      "source": "",
+      "fires_on_pct_trips": 35.2,
+      "mean_strength": 0.19
+    },
+    {
+      "id": 18,
+      "text": "IF change in speed is Steady AND acceleration is Moderate THEN eco-score is Good",
+      "source": "",
+      "fires_on_pct_trips": 32.2,
+      "mean_strength": 0.116
+    },
+    {
+      "id": 19,
+      "text": "IF change in speed is Steady AND acceleration is Harsh THEN eco-score is Average",
+      "source": "",
+      "fires_on_pct_trips": 5.0,
+      "mean_strength": 0.015
+    },
+    {
+      "id": 20,
+      "text": "IF change in speed is Variable AND acceleration is Gentle THEN eco-score is Good",
+      "source": "",
+      "fires_on_pct_trips": 38.0,
+      "mean_strength": 0.144
+    },
+    {
+      "id": 21,
+      "text": "IF change in speed is Variable AND acceleration is Moderate THEN eco-score is Average",
+      "source": "",
+      "fires_on_pct_trips": 75.4,
+      "mean_strength": 0.411
+    },
+    {
+      "id": 22,
+      "text": "IF change in speed is Variable AND acceleration is Harsh THEN eco-score is Poor",
+      "source": "",
+      "fires_on_pct_trips": 31.8,
+      "mean_strength": 0.109
+    },
+    {
+      "id": 23,
+      "text": "IF change in speed is Erratic AND acceleration is Gentle THEN eco-score is Average",
+      "source": "",
+      "fires_on_pct_trips": 6.1,
+      "mean_strength": 0.014
+    },
+    {
+      "id": 24,
+      "text": "IF change in speed is Erratic AND acceleration is Moderate THEN eco-score is Average",
+      "source": "proposal",
+      "fires_on_pct_trips": 38.5,
+      "mean_strength": 0.14
+    },
+    {
+      "id": 25,
+      "text": "IF change in speed is Erratic AND acceleration is Harsh THEN eco-score is Poor",
+      "source": "",
+      "fires_on_pct_trips": 30.0,
+      "mean_strength": 0.134
+    }
+  ],
+  "spearman": {
+    "train": {
+      "score_vs_efficiency_ratio": -0.557624381930251,
+      "score_vs_l_per_100km": -0.4332244346050956,
+      "n_trips": 7725
+    },
+    "val": {
+      "score_vs_efficiency_ratio": -0.564385799765409,
+      "score_vs_l_per_100km": -0.6059450135793968,
+      "n_trips": 1479
+    },
+    "test": {
+      "score_vs_efficiency_ratio": -0.5414202867316835,
+      "score_vs_l_per_100km": -0.4061952710952713,
+      "n_trips": 1472
+    }
+  },
+  "test_efficiency_by_band": {
+    "median": {
+      "Poor": 1.085,
+      "Average": 0.981,
+      "Good": 0.917,
+      "Excellent": 0.871
+    },
+    "count": {
+      "Poor": 665,
+      "Average": 448,
+      "Good": 233,
+      "Excellent": 126
+    }
+  },
+  "anfis": {
+    "rules": 81,
+    "rules_covering_95pct_firing": 36,
+    "parameters": 429,
+    "epochs": 90,
+    "learned_mfs": {
+      "avg_accel": [
+        {
+          "label": "Low",
+          "center": 0.2107391357421875,
+          "sigma": 0.12461525201797485
+        },
+        {
+          "label": "Medium",
+          "center": 0.4661615490913391,
+          "sigma": 0.1050809696316719
+        },
+        {
+          "label": "High",
+          "center": 0.7762560844421387,
+          "sigma": 0.14666332304477692
+        }
+      ],
+      "high_rpm_pct": [
+        {
+          "label": "Low",
+          "center": 0.1367853283882141,
+          "sigma": 0.36562883853912354
+        },
+        {
+          "label": "Medium",
+          "center": 1.540673851966858,
+          "sigma": 0.458651065826416
+        },
+        {
+          "label": "High",
+          "center": 2.7829015254974365,
+          "sigma": 0.500987708568573
+        }
+      ],
+      "idle_pct": [
+        {
+          "label": "Low",
+          "center": 4.39575719833374,
+          "sigma": 8.82373046875
+        },
+        {
+          "label": "Medium",
+          "center": 20.484365463256836,
+          "sigma": 6.614731788635254
+        },
+        {
+          "label": "High",
+          "center": 61.74008560180664,
+          "sigma": 8.946817398071289
+        }
+      ],
+      "speed_var": [
+        {
+          "label": "Low",
+          "center": 2.0313327312469482,
+          "sigma": 3.3207943439483643
+        },
+        {
+          "label": "Medium",
+          "center": 9.015130996704102,
+          "sigma": 2.2712528705596924
+        },
+        {
+          "label": "High",
+          "center": 13.213563919067383,
+          "sigma": 2.1433496475219727
+        }
+      ]
+    },
+    "top_rules": [
+      {
+        "text": "IF avg_accel is Medium AND high_rpm_pct is Low AND idle_pct is Medium AND speed_var is Medium THEN ratio = -0.29*avg_accel' + -1.09*high_rpm_pct' + -0.25*idle_pct' + -1.46*speed_var' +2.28",
+        "usage": 0.18724548816680908
+      },
+      {
+        "text": "IF avg_accel is Medium AND high_rpm_pct is Low AND idle_pct is Low AND speed_var is Medium THEN ratio = -0.49*avg_accel' + -0.16*high_rpm_pct' + -0.59*idle_pct' + -1.35*speed_var' +1.85",
+        "usage": 0.11867132037878036
+      },
+      {
+        "text": "IF avg_accel is Low AND high_rpm_pct is Low AND idle_pct is Low AND speed_var is Medium THEN ratio = -2.92*avg_accel' + -0.18*high_rpm_pct' + -1.05*idle_pct' + +1.80*speed_var' +0.62",
+        "usage": 0.06819494068622589
+      },
+      {
+        "text": "IF avg_accel is Medium AND high_rpm_pct is Low AND idle_pct is Medium AND speed_var is High THEN ratio = -0.63*avg_accel' + +2.28*high_rpm_pct' + +0.69*idle_pct' + +0.87*speed_var' +0.31",
+        "usage": 0.06280485540628433
+      },
+      {
+        "text": "IF avg_accel is Low AND high_rpm_pct is Low AND idle_pct is Medium AND speed_var is Medium THEN ratio = -4.79*avg_accel' + -0.38*high_rpm_pct' + +0.75*idle_pct' + -2.77*speed_var' +3.07",
+        "usage": 0.06054375693202019
+      },
+      {
+        "text": "IF avg_accel is Medium AND high_rpm_pct is Low AND idle_pct is Low AND speed_var is High THEN ratio = +2.00*avg_accel' + -0.50*high_rpm_pct' + -0.14*idle_pct' + -1.74*speed_var' +1.40",
+        "usage": 0.04490978643298149
+      },
+      {
+        "text": "IF avg_accel is Low AND high_rpm_pct is Low AND idle_pct is Low AND speed_var is Low THEN ratio = +0.09*avg_accel' + +0.70*high_rpm_pct' + +1.69*idle_pct' + -0.18*speed_var' +0.86",
+        "usage": 0.044816236943006516
+      },
+      {
+        "text": "IF avg_accel is Medium AND high_rpm_pct is Low AND idle_pct is Medium AND speed_var is Low THEN ratio = +2.27*avg_accel' + -0.04*high_rpm_pct' + +0.29*idle_pct' + -6.00*speed_var' +1.26",
+        "usage": 0.03284826502203941
+      }
+    ]
+  },
+  "calibration": {
+    "intercept": 1.410501090058019,
+    "slope_per_point": -0.007145585320139483
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "data": {
+    "raw_rows": 22436808,
+    "petrol_cars": 264,
+    "clean_trips": 10676,
+    "clean_cars": 134,
+    "km": 57735.0,
+    "hours": 1605.0,
+    "split_cars": {
+      "test": 20,
+      "train": 94,
+      "val": 20
+    },
+    "fuel_rate_coverage_pct": 0.01,
+    "engine_size_from_physics": {
+      "cars": 94,
+      "median_abs_error_L": 0.04,
+      "within_0.5L_pct": 95.7,
+      "corr": 0.979
+    }
+  },
+  "goals": [
+    {
+      "goal": "NN fuel prediction R\u00b2 \u2265 0.85 on unseen cars, better than linear regression",
+      "result": "R\u00b2 = 0.846 (linear 0.728) with MAF removed; 0.9998 with MAF (but linear also gets 1.0000: the target is computed from MAF)",
+      "status": "narrowly missed (honest setting, 0.004 short); beats linear regression"
+    },
+    {
+      "goal": "Score agrees with fuel use: Spearman \u03c1 \u2264 \u22120.5",
+      "result": "\u03c1 = -0.54 vs fuel/km relative to the car's normal; \u03c1 = -0.41 vs raw L/100km",
+      "status": "met (efficiency ratio); not met for raw L/100km, which mostly reflects car type and road"
+    },
+    {
+      "goal": "ANFIS has less error than the hand-made fuzzy system, rules still readable",
+      "result": "RMSE 0.170 vs 0.205; 81 rules (36 carry 95% of firing) vs 25",
+      "status": "met for error; readability is lower (linear consequents, more rules)"
+    },
+    {
+      "goal": "At least 80% of tips correct on 20 trips checked by hand",
+      "result": "audit sheet generated: reports/tip_audit_sheet.md (to be marked by the group)",
+      "status": "pending manual check"
+    }
+  ],
+  "fuel_nn": {
+    "proposed": {
+      "mlp": {
+        "R2": 0.9997524849729529,
+        "MAE": 0.041998315080084274,
+        "RMSE": 0.0556844135725957,
+        "trip_litres_median_abs_pct_err": 0.5126320123672485
+      },
+      "linear": {
+        "R2": 0.9999999999983357,
+        "MAE": 3.4151495137127563e-06,
+        "RMSE": 4.566229437481907e-06,
+        "trip_litres_median_abs_pct_err": 3.7683257687604055e-05
+      }
+    },
+    "virtual": {
+      "mlp": {
+        "R2": 0.8464309667642143,
+        "MAE": 0.8322894287507953,
+        "RMSE": 1.3870262810995508,
+        "trip_litres_median_abs_pct_err": 6.326304912567139
+      },
+      "linear": {
+        "R2": 0.7283577836318202,
+        "MAE": 1.2526900234602167,
+        "RMSE": 1.8447244229854338,
+        "trip_litres_median_abs_pct_err": 7.241199970245361
+      }
+    }
+  },
+  "model_comparison": [
+    {
+      "model": "Mamdani FIS (hand-made)",
+      "MAE": 0.1395617457213849,
+      "RMSE": 0.20494325926914958,
+      "R2": 0.20962774088844782,
+      "spearman": 0.5414202867316835,
+      "rules": 25,
+      "parameters": 46,
+      "interpretability": "25 plain-language rules; every score can be traced to fired rules"
+    },
+    {
+      "model": "ANFIS (learned)",
+      "MAE": 0.12191398201226879,
+      "RMSE": 0.17026353644829262,
+      "R2": 0.45448372643437107,
+      "spearman": 0.5792798826637486,
+      "rules": 81,
+      "parameters": 429,
+      "interpretability": "81 rules with learned MFs; 36 rules carry 95% of firing; consequents are equations"
+    },
+    {
+      "model": "MLP 4-64-32-1",
+      "MAE": 0.12367601863003759,
+      "RMSE": 0.17121666311265576,
+      "R2": 0.44835908656071966,
+      "spearman": 0.5767795178860525,
+      "rules": 0,
+      "parameters": 2433,
+      "interpretability": "black box; no rules"
+    },
+    {
+      "model": "Linear regression",
+      "MAE": 0.12462550795111159,
+      "RMSE": 0.17680589792727097,
+      "R2": 0.41175545580902484,
+      "spearman": 0.5702469063612022,
+      "rules": 0,
+      "parameters": 5,
+      "interpretability": "4 weights; readable but cannot express interactions"
+    },
+    {
+      "model": "No model (always 1.0)",
+      "MAE": 0.1523719683523065,
+      "RMSE": 0.23396237604451994,
+      "R2": -0.030045615961019845,
+      "spearman": null,
+      "rules": 0,
+      "parameters": 1,
+      "interpretability": "reference only"
+    }
+  ],
+  "skfuzzy_crosscheck": {
+    "trips_compared": 200,
+    "max_abs_diff": 0.035376914605876664,
+    "mean_abs_diff": 0.02047901075838974
+  },
+  "coaching_test_trips": {
+    "trips": 1472,
+    "median_potential_saving_pct": 13.921363371557472,
+    "potential_saving_by_band_median": {
+      "Poor": 17.8,
+      "Average": 13.9,
+      "Good": 9.4,
+      "Excellent": 3.4
+    },
+    "share_with_tips_by_band": {
+      "Poor": 1.0,
+      "Average": 1.0,
+      "Good": 1.0,
+      "Excellent": 0.754
+    },
+    "top_tip_frequency": {
+      "Acceleration": 1043,
+      "Idling": 318,
+      "Speed changes": 52,
+      "(none)": 31,
+      "High RPM": 28
+    },
+    "spearman_score_vs_potential_saving": -0.5558182867094716,
+    "nn_trip_litres_median_abs_pct_err": 6.65072742771512
+  }
+}
